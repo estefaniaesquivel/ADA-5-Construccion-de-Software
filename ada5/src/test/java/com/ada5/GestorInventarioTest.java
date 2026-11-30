@@ -1,6 +1,7 @@
 package com.ada5;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -35,6 +36,19 @@ class GestorInventarioTest {
         double resultado = gestor.calcularPrecioFinal(precioBase, descuento, esFrecuente);
         //assert
         assertEquals(0.0, resultado, 0.0001);
+    }
+
+
+
+    @Test
+    void hayStockSuficiente_stockMenorACantidadSolicitada_retornaFalse() {
+        //arrange
+        int stockActual = 4;
+        int cantidadSolicitada = 10;
+        //act
+        boolean resultado = gestor.hayStockSuficiente(stockActual, cantidadSolicitada);
+        //assert
+        assertFalse(resultado);
     }
 
     
