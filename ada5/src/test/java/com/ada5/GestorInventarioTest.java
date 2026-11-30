@@ -25,5 +25,17 @@ class GestorInventarioTest {
         assertEquals(250.0, resultado, 0.0001);
     }
 
+    @Test
+    void calcularPrecioFinal_conDescuentoCienYClienteFrecuente_retornaCero() {
+        //arrange
+        double precioBase = 500.0;
+        double descuento = 100.0;
+        boolean esFrecuente = true;
+        //act
+        double resultado = gestor.calcularPrecioFinal(precioBase, descuento, esFrecuente);
+        //assert
+        assertEquals(0.0, resultado, 0.0001);
+    }
+
     
 }
