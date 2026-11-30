@@ -1,0 +1,29 @@
+package com.ada5;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+class GestorInventarioTest {
+
+    private GestorInventario gestor;
+
+    @BeforeEach
+    void setUp() {
+        gestor = new GestorInventario();
+    }
+
+    @Test
+    void calcularPrecioFinal_conDescuentoCeroYNoFrecuente_retornaPrecioBase() {
+        //arrange
+        double precioBase = 250.0;
+        double descuento = 0.0;
+        boolean esFrecuente = false;
+        //act
+        double resultado = gestor.calcularPrecioFinal(precioBase, descuento, esFrecuente);
+        //assert
+        assertEquals(250.0, resultado, 0.0001);
+    }
+
+    
+}
